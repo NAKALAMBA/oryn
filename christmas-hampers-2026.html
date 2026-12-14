@@ -108,12 +108,12 @@
     }
 
     body.xmas { --f-display: "Cormorant Garamond", Georgia, serif; }
-    body.xmas { background: var(--x-ivory); color: var(--x-ink); font-family: var(--x-sans); }
+    body.xmas { background: #fff; color: var(--x-ink); font-family: var(--x-sans); }
     body.xmas #loader { background: var(--x-forest); }
     body.xmas ::selection { background: var(--x-gold-soft); color: var(--x-forest-deep); }
 
     /* ── Nav on this page: forest instead of blue once scrolled ── */
-    body.xmas #nav.on-light { background: var(--x-ivory); box-shadow: 0 1px 0 rgba(31,61,46,.12); }
+    body.xmas #nav.on-light { background: #fff; box-shadow: 0 1px 0 rgba(31,61,46,.12); }
     body.xmas #nav.on-light .nav-link,
     body.xmas #nav.on-light .nav-cta-btn { color: var(--x-forest); border-color: var(--x-forest); }
     body.xmas #nav.on-light .nav-cta-btn:hover { background: var(--x-forest); color: var(--x-ivory); }
@@ -207,92 +207,64 @@
     /* Same running strip as the main page (.marquee), in forest green */
     .x-strip.marquee {
       position: relative; z-index: 2; padding: 16px 0;
-      background: var(--x-forest); border-color: rgba(216,192,143,.22);
+      background: #fff; border-top: 1px solid rgba(184,149,90,.35); border-bottom: 1px solid rgba(184,149,90,.35);
       mask-image: none; -webkit-mask-image: none;
     }
-    .x-strip .marquee-item { font-size: 1.02rem; color: var(--x-ivory); }
-    .x-strip .marquee-item::after { color: var(--x-gold-soft); opacity: .9; }
+    .x-strip .marquee-item { font-size: 1.02rem; color: var(--x-forest); }
+    .x-strip .marquee-item::after { color: var(--x-burgundy); opacity: .9; }
     @media (prefers-reduced-motion: reduce) { .x-strip .marquee-track { animation: none; } }
 
     /* ═══ 01 HERO ═══ */
     #xm-hero {
       position: relative; min-height: 100svh; overflow: hidden;
-      display: flex; align-items: flex-end; justify-content: center; text-align: center;
-      color: var(--x-ivory);
+      display: flex; align-items: center; color: var(--x-ink); background: #fff;
     }
-    #xm-hero .x-media {
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(110% 80% at 50% 18%, rgba(216,192,143,.22), transparent 60%),
-        radial-gradient(90% 70% at 85% 95%, rgba(94,18,32,.8), transparent 65%),
-        linear-gradient(160deg, var(--x-red) 0%, var(--x-red-deep) 100%);
+    /* Layout follows the "A Delhi Love Story" hero: content left, 4:5 video right */
+    .xh-inner {
+      position: relative; z-index: 2; width: 100%;
+      padding: calc(var(--nav-h) + 28px) var(--px) 48px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 7vw, 120px); align-items: center;
+      max-width: 1280px; margin: 0 auto;
     }
-    #xm-hero .x-media::before { top: 30%; }
-    #xm-hero::after {
-      content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-      background: linear-gradient(180deg, rgba(94,18,32,.55) 0%, rgba(94,18,32,.12) 35%, rgba(94,18,32,.5) 65%, rgba(94,18,32,.88) 100%);
-    }
-    .xh-inner { position: relative; z-index: 2; padding: calc(var(--nav-h) + 60px) var(--px) 72px; max-width: 920px; }
-    .xh-eye { color: var(--x-gold-soft); margin-bottom: 22px; }
+    .xh-left { justify-self: end; width: 100%; max-width: 560px; text-align: left; }
     .xh-title {
-      font-family: var(--x-title); font-weight: 400; text-transform: uppercase;
-      font-size: clamp(2.6rem, 8vw, 6.6rem); line-height: .98; letter-spacing: .04em; color: var(--x-ivory);
-      text-shadow: 0 4px 40px rgba(0,0,0,.35);
+      font-family: var(--x-title); font-weight: 400; color: var(--x-forest);
+      font-size: clamp(3rem, 6vw, 6rem); line-height: 1; letter-spacing: .02em; margin-bottom: 30px;
     }
-    /* Santa cap sitting on the first "A" */
-    .xh-capA { position: relative; display: inline-block; }
-    .xh-cap {
-      position: absolute; left: 50%; top: -.5em; width: .82em; height: auto;
-      transform: translateX(-56%) rotate(10deg); transform-origin: 70% 90%;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,.35)); pointer-events: none;
-      animation: xmCap 5s ease-in-out infinite;
+    .xh-film {
+      /* 9:16 reel shown whole */
+      justify-self: start; width: 100%; max-width: 420px; aspect-ratio: 9/16; border-radius: 10px;
+      box-shadow: 0 34px 70px -34px rgba(43,36,32,.45);
     }
-    @keyframes xmCap { 0%,100% { transform: translateX(-56%) rotate(10deg); } 50% { transform: translateX(-56%) rotate(6deg); } }
-    @media (prefers-reduced-motion: reduce) { .xh-cap { animation: none; } }
-
     .xh-tag {
-      font-family: var(--x-script); font-size: clamp(1.35rem, 2.4vw, 2.1rem); line-height: 1.35;
-      color: var(--x-gold-soft); margin: 20px auto 18px;
+      font-family: var(--x-script); font-size: clamp(1.4rem, 2.3vw, 2rem); line-height: 1.35;
+      color: var(--x-burgundy); max-width: 520px;
     }
-    .xh-body { font-family: var(--x-sans); font-weight: 300; font-size: 1rem; line-height: 1.8; color: rgba(251,247,239,.86); max-width: 620px; margin: 0 auto 30px; }
-    .xh-prices {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 34px; margin: 0 auto 30px;
-      padding: 18px 0; border-top: 1px solid rgba(216,192,143,.3); border-bottom: 1px solid rgba(216,192,143,.3); max-width: 620px;
+    .xh-line { display: block; width: 72px; height: 1px; background: var(--x-gold); margin: 28px 0; }
+    .xh-body { font-family: var(--x-sans); font-weight: 300; font-size: 1.05rem; line-height: 1.85; color: rgba(43,36,32,.78); max-width: 500px; }
+    /* Tablet + phone: title and text, then the film */
+    @media (max-width: 1100px) {
+      .xh-inner { grid-template-columns: 1fr; gap: 40px; padding-top: calc(var(--nav-h) + 36px); padding-bottom: 56px; }
+      .xh-left { justify-self: center; max-width: 620px; text-align: center; }
+      .xh-tag, .xh-body { margin-left: auto; margin-right: auto; }
+      .xh-line { margin-left: auto; margin-right: auto; }
+      .xh-film { justify-self: center; max-width: 400px; }
+      .xh-scroll { display: none; }
     }
-    .xh-price { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .xh-price b { font-family: var(--f-body); font-weight: 700; font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: rgba(251,247,239,.7); }
-    .xh-price span { font-family: var(--f-display); font-size: 1.6rem; color: var(--x-ivory); }
-    /* Hero CTAs: two equal boxes (same width and height) */
-    .xh-btns { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 12px; max-width: 620px; margin: 0 auto; }
-    .xh-btns .x-btn { width: 100%; min-height: 56px; align-self: stretch; }
     @media (max-width: 560px) {
-      .xh-btns { grid-template-columns: 1fr; }
-      /* both boxes share one fixed size, tall enough for the two-line label */
-      .xh-btns .x-btn { min-height: 74px; padding-top: 0; padding-bottom: 0; }
+      .xh-inner { gap: 32px; padding-top: calc(var(--nav-h) + 28px); }
+      .xh-title { font-size: clamp(2.6rem, 12vw, 3.4rem); margin-bottom: 22px; }
+      .xh-line { margin: 22px auto; }
+      .xh-body { font-size: .98rem; }
+      .xh-film { max-width: 100%; border-radius: 8px; }
     }
-    .xh-scroll { position: absolute; z-index: 2; left: 50%; bottom: 18px; transform: translateX(-50%); width: 1px; height: 38px; background: linear-gradient(var(--x-gold-soft), transparent); animation: xmDrip 2.2s ease-in-out infinite; }
+    .xh-scroll { position: absolute; z-index: 2; left: 50%; bottom: 18px; transform: translateX(-50%); width: 1px; height: 38px; background: linear-gradient(var(--x-gold), transparent); animation: xmDrip 2.2s ease-in-out infinite; }
     @keyframes xmDrip { 0%,100% { opacity: .2; transform: translateX(-50%) scaleY(.5); transform-origin: top; } 50% { opacity: 1; transform: translateX(-50%) scaleY(1); } }
 
-    /* Gentle snowfall (hero only, decorative) */
-    .xm-snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
-    .xm-snow i {
-      position: absolute; top: -10px; width: 4px; height: 4px; border-radius: 50%;
-      background: rgba(251,247,239,.75); filter: blur(.4px);
-      animation: xmFall linear infinite;
-    }
-    @keyframes xmFall { to { transform: translate3d(var(--dx, 20px), 105vh, 0); } }
-    @media (prefers-reduced-motion: reduce) { .xm-snow, .xh-scroll { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .xh-scroll { display: none; } }
 
     /* ═══ 02 STORY ═══ */
-    #xm-story { position: relative; padding: var(--py) 0 calc(var(--py) * .8); background: var(--x-ivory); overflow: hidden; }
-    /* Christmas lights hanging from the strip */
-    .xm-lights { position: absolute; top: 0; left: 0; right: 0; height: 96px; pointer-events: none; }
-    .xm-lights svg { display: block; width: 100%; height: 100%; overflow: visible; }
-    .xm-lights .wire { fill: none; stroke: #2c3a2f; stroke-width: 1.6; }
-    .xm-lights .cap { fill: #3b4a3e; }
-    .xm-lights .bulb { animation: xmTwinkle 2.6s ease-in-out infinite; }
-    @keyframes xmTwinkle { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-    @media (prefers-reduced-motion: reduce) { .xm-lights .bulb { animation: none; } }
+    #xm-story { position: relative; padding: var(--py) 0 calc(var(--py) * .8); background: #fff; color: var(--x-ink); overflow: hidden; border-top: 1px solid rgba(184,149,90,.25); }
     .xs-head { padding: 0 var(--px); max-width: 780px; margin: 0 auto 64px; }
     .xs-head .x-h2 { margin: 16px 0 0; }
     .xs-head .x-body { max-width: 640px; }
@@ -307,14 +279,14 @@
     .xs-close { padding: 0 var(--px); max-width: 720px; margin: 64px auto 0; }
 
     /* ═══ 03 COLLECTION ═══ */
-    #xm-collection { padding: var(--py) var(--px); background: var(--x-forest); color: var(--x-ivory); }
-    #xm-collection .x-h2 { color: var(--x-ivory); margin-top: 14px; }
-    #xm-collection .x-lede { color: var(--x-gold-soft); margin-top: 18px; }
-    #xm-collection .x-body { color: rgba(251,247,239,.75); max-width: 620px; margin-top: 14px; }
-    .xc-hero { aspect-ratio: 21/9; margin: 56px 0 26px; }
-    .xc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
-    .xc-card { background: var(--x-ivory); color: var(--x-ink); display: flex; flex-direction: column; }
-    .xc-card .x-media { aspect-ratio: 4/3; display: block; }
+    #xm-collection { padding: var(--py) var(--px); background: #fff; color: var(--x-ink); }
+    #xm-collection .x-h2 { color: var(--x-forest); margin-top: 14px; }
+    #xm-collection .x-lede { color: var(--x-burgundy); margin-top: 18px; }
+    #xm-collection .x-body { color: rgba(43,36,32,.78); max-width: 620px; margin-top: 14px; }
+    .xc-grid-top { margin-top: 56px; }
+    .xc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); max-width: 1200px; margin-left: auto; margin-right: auto; }
+    .xc-card { background: #fff; color: var(--x-ink); display: flex; flex-direction: column; border: 1px solid rgba(184,149,90,.35); box-shadow: 0 24px 50px -34px rgba(43,36,32,.35); }
+    .xc-card .x-media { aspect-ratio: 4/5; display: block; }
     .xc-card-body { padding: 34px 36px 38px; display: flex; flex-direction: column; flex: 1; }
     .xc-name { font-family: var(--x-head); text-transform: uppercase; letter-spacing: .08em; font-size: clamp(1.3rem, 2vw, 1.75rem); color: var(--x-forest); line-height: 1.2; }
     .xc-mood { font-family: var(--x-serif); font-style: italic; font-size: 1.15rem; color: var(--x-burgundy); margin: 8px 0 18px; }
@@ -325,141 +297,103 @@
 
     /* ═══ 04 / 05 HAMPERS ═══ */
     .xm-hamper { padding: var(--py) var(--px); scroll-margin-top: var(--nav-h); }
-    #holiday-postcard { background: var(--x-ivory); }
-    .xp-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 72px; align-items: start; }
-    .xp-visual { position: sticky; top: calc(var(--nav-h) + 24px); }
+    .xm-hamper .x-wrap { max-width: 1180px; }
+    #holiday-postcard { background: #fff; border-top: 1px solid rgba(184,149,90,.25); }
+    /* Original Postcard layout (two even columns, gallery centred in its column);
+       The Grand Winter Affair mirrors it. Gallery kept at the smaller size. */
+    .xm-hamper { --gal-w: clamp(340px, calc((100vh - var(--nav-h) - 170px) * .8), 460px); }
+    .xp-grid { display: grid; grid-template-columns: var(--gal-w) minmax(0, 1fr); gap: clamp(56px, 7vw, 112px); align-items: start; }
+    .xp-visual { position: sticky; top: calc(var(--nav-h) + 32px); width: 100%; }
+    .xp-copy { max-width: 600px; padding-top: 8px; }
     .xp-visual .x-media { aspect-ratio: 4/5; }
-    .xp-name { font-family: var(--x-head); text-transform: uppercase; letter-spacing: .06em; font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1.08; color: var(--x-forest); margin: 14px 0 10px; }
-    .xp-mood { font-family: var(--x-script); font-size: clamp(1.35rem, 2.2vw, 1.9rem); color: var(--x-burgundy); margin-bottom: 24px; }
-    .xp-price-row { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 28px 0 8px; padding-top: 24px; border-top: 1px solid rgba(184,149,90,.4); }
+    .xp-name { font-family: var(--x-head); text-transform: uppercase; letter-spacing: .06em; font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1.08; color: var(--x-forest); margin: 18px 0 12px; }
+    .xp-mood { font-family: var(--x-script); font-size: clamp(1.35rem, 2.2vw, 1.9rem); color: var(--x-burgundy); margin-bottom: 30px; }
+    .xp-price-row { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 36px 0 8px; padding-top: 30px; border-top: 1px solid rgba(184,149,90,.4); }
     .xp-price-lbl { font-family: var(--f-body); font-weight: 700; font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: var(--x-walnut); }
     .xp-price { font-family: var(--f-display); font-size: 2.2rem; line-height: 1.1; color: var(--x-forest); }
-    .xp-inside-h { font-family: var(--x-sans); font-weight: 500; font-size: .74rem; letter-spacing: .3em; text-transform: uppercase; color: var(--x-gold); margin: 30px 0 6px; }
+    .xp-inside-h { font-family: var(--x-sans); font-weight: 500; font-size: .74rem; letter-spacing: .3em; text-transform: uppercase; color: var(--x-gold); margin: 44px 0 10px; }
     .xp-list { counter-reset: xp; }
-    .xp-list li { counter-increment: xp; display: grid; grid-template-columns: 34px 1fr; gap: 4px 12px; padding: 15px 0; border-bottom: 1px solid rgba(90,62,43,.12); }
+    .xp-list li { counter-increment: xp; display: grid; grid-template-columns: 34px 1fr; gap: 6px 14px; padding: 18px 0; border-bottom: 1px solid rgba(90,62,43,.12); }
     .xp-list li::before { content: counter(xp, decimal-leading-zero); font-family: var(--x-head); font-size: .95rem; color: var(--x-gold); grid-row: span 2; padding-top: 2px; }
     .xp-item { font-family: var(--x-serif); font-weight: 500; font-size: 1.12rem; color: var(--x-forest); }
     .xp-item-note { font-family: var(--x-sans); font-weight: 300; font-size: .92rem; line-height: 1.6; color: rgba(43,36,32,.68); }
-    .xp-buy { margin-top: 30px; }
+    .xp-buy { margin-top: 40px; }
     .xp-buy .x-btn { width: 100%; }
     .xp-meta { margin-top: 14px; font-family: var(--x-sans); font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--x-walnut); text-align: center; }
-    .xp-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
-    .xp-thumbs .x-media { aspect-ratio: 1; }
+    /* Hamper photo carousel (Instagram-style): rounded photo, swipe, dots below */
+    .xp-stage { border-radius: 14px; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; isolation: isolate; }
+    .xp-track { position: absolute; inset: 0; z-index: 1; display: flex; transition: transform .45s var(--ease); will-change: transform; }
+    .xp-track.is-dragging { transition: none; }
+    .xp-slide { flex: 0 0 100%; height: 100%; }
+    .xp-slide img, .xp-slide video { width: 100%; height: 100%; object-fit: cover; pointer-events: none; display: block; }
+    .xp-reel { position: relative; background: #111; }
+    .xp-sound {
+      position: absolute; z-index: 3; right: 12px; bottom: 12px; width: 34px; height: 34px; border-radius: 50%;
+      display: grid; place-items: center; border: 0; cursor: pointer;
+      background: rgba(20,20,20,.55); color: #fff; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    }
+    .xp-sound svg { width: 17px; height: 17px; }
+    .xp-sound .ico-on { display: none; }
+    .xp-sound[aria-pressed="true"] .ico-on { display: block; }
+    .xp-sound[aria-pressed="true"] .ico-off { display: none; }
+    .xp-tile.is-reel::after {
+      content: ''; position: absolute; inset: 0; margin: auto; width: 0; height: 0;
+      border-left: 11px solid #fff; border-top: 7px solid transparent; border-bottom: 7px solid transparent;
+      filter: drop-shadow(0 1px 3px rgba(0,0,0,.5)); transform: translateX(2px);
+    }
+    .xp-arrow {
+      position: absolute; z-index: 2; top: 50%; transform: translateY(-50%);
+      width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(255,255,255,.88); color: #262626; border: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,.18);
+      opacity: 0; transition: opacity .25s;
+    }
+    .xp-stage:hover .xp-arrow, .xp-arrow:focus-visible { opacity: 1; }
+    .xp-arrow[disabled] { opacity: 0 !important; pointer-events: none; }
+    .xp-arrow svg { width: 14px; height: 14px; }
+    .xp-prev { left: 12px; } .xp-next { right: 12px; }
+    @media (hover: none) { .xp-arrow { display: none; } }
+    .xp-dots { display: flex; justify-content: center; align-items: center; gap: 5px; margin-top: 18px; min-height: 10px; }
+    .xp-dot { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 50%; background: rgba(43,36,32,.22); transition: background .25s, transform .25s; }
+    .xp-dot.is-active { background: var(--x-burgundy); transform: scale(1.2); }
+    .xp-tiles { display: grid; grid-template-columns: repeat(var(--n, 7), 1fr); gap: 8px; margin-top: 16px; }
+    .xp-tile {
+      position: relative; aspect-ratio: 1; padding: 0; border: 0; border-radius: 8px; overflow: hidden; cursor: pointer;
+      background: var(--x-ivory-2); outline: 1.5px solid transparent; outline-offset: 2px; transition: outline-color .25s;
+    }
+    .xp-tile img { width: 100%; height: 100%; object-fit: cover; opacity: .6; transition: opacity .25s, transform .5s var(--ease); }
+    .xp-tile:hover img { opacity: 1; transform: scale(1.05); }
+    .xp-tile.is-active { outline-color: var(--x-burgundy); }
+    .xp-tile.is-active img { opacity: 1; }
+    @media (max-width: 560px) {
+      .xp-tiles { display: flex; overflow-x: auto; padding: 3px 3px 6px; }
+      .xp-tile { flex: 0 0 58px; }
+    }
 
     /* Grand Winter Affair — darker, more dramatic treatment */
-    #grand-winter-affair { background: var(--x-forest-deep); color: var(--x-ivory); padding-top: 0; padding-left: 0; padding-right: 0; }
-    .xg-banner { aspect-ratio: 21/9; min-height: 420px; position: relative; }
-    .xg-banner .x-media { position: absolute; inset: 0; }
-    .xg-banner::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 45%, var(--x-forest-deep) 100%); pointer-events: none; }
-    .xg-banner-txt { position: absolute; z-index: 2; left: 0; right: 0; bottom: 34px; text-align: center; padding: 0 var(--px); }
-    .xg-banner-txt .xp-name { color: var(--x-ivory); margin: 12px 0 8px; font-size: clamp(2.2rem, 5vw, 4.4rem); }
-    .xg-banner-txt .xp-mood { color: var(--x-gold-soft); margin: 0; }
-    .xg-body { padding: 56px var(--px) 0; }
-    #grand-winter-affair .x-body { color: rgba(251,247,239,.78); }
-    #grand-winter-affair .xp-price-row { border-top-color: rgba(216,192,143,.3); }
-    #grand-winter-affair .xp-price-lbl { color: var(--x-gold-soft); }
-    #grand-winter-affair .xp-price { color: var(--x-ivory); }
-    #grand-winter-affair .xp-item { color: var(--x-ivory); }
-    #grand-winter-affair .xp-item-note { color: rgba(251,247,239,.62); }
-    #grand-winter-affair .xp-list li { border-bottom-color: rgba(216,192,143,.16); }
-    #grand-winter-affair .xp-meta { color: var(--x-gold-soft); }
-
-    /* ═══ 06 GALLERY ═══ */
-    #xm-closer { padding: var(--py) 0; background: var(--x-ivory-2); overflow: hidden; }
-    #xm-closer .xs-head { margin-bottom: 52px; }
-    .xd-track {
-      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(270px, 26vw);
-      gap: 22px; padding: 0 var(--px) 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
-      scrollbar-width: thin; scrollbar-color: var(--x-gold) transparent;
-    }
-    .xd-item { margin: 0; }
-    .xd-item .x-media { aspect-ratio: 4/5; }
-    .xd-item figcaption { padding-top: 14px; }
-    .xd-item figcaption b { display: block; font-family: var(--x-sans); font-weight: 500; font-size: .66rem; letter-spacing: .26em; text-transform: uppercase; color: var(--x-walnut); margin-bottom: 4px; }
-    .xd-item figcaption span { font-family: var(--x-serif); font-style: italic; font-size: 1.12rem; color: var(--x-burgundy); }
-    .xd-nav { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
-    .xd-nav button { width: 46px; height: 46px; border: 1px solid rgba(31,61,46,.35); background: transparent; color: var(--x-forest); display: grid; place-items: center; transition: background .3s, color .3s; }
-    .xd-nav button:hover { background: var(--x-forest); color: var(--x-ivory); }
-    .xd-nav svg { width: 16px; height: 16px; }
-
-    /* ═══ 07 FILM ═══ */
-    #xm-film { position: relative; overflow: hidden; padding: var(--py) var(--px); background: var(--x-forest-deep); color: var(--x-ivory); }
-    #xm-film > .x-wrap { position: relative; z-index: 1; }
-    /* Red baubles hanging from the top on both sides */
-    .xm-baubles { position: absolute; inset: 0 0 auto 0; height: 0; z-index: 0; pointer-events: none; --k: 1; }
-    .xb {
-      position: absolute; top: 0; left: var(--x); width: calc(var(--s) * var(--k));
-      transform-origin: 50% 0; animation: xmSwing var(--t, 5s) ease-in-out var(--d, 0s) infinite;
-    }
-    .xb::before {
-      content: ''; display: block; width: 1px; margin: 0 auto;
-      height: calc(var(--len) * var(--k));
-      background: linear-gradient(rgba(216,192,143,.25), rgba(216,192,143,.85));
-    }
-    .xb svg { display: block; width: 100%; height: auto; margin-top: -2px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.45)); }
-    @keyframes xmSwing { 0%,100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg); } }
-    @media (prefers-reduced-motion: reduce) { .xb { animation: none; } }
-    @media (max-width: 900px) { .xm-baubles { --k: .55; } .xb:nth-child(2), .xb:nth-child(3) { display: none; } }
-    #xm-film .x-h2 { color: var(--x-ivory); margin-top: 14px; }
-    #xm-film .x-body { color: rgba(251,247,239,.72); max-width: 560px; margin-top: 14px; }
-    .xf-frame { position: relative; aspect-ratio: 16/9; margin-top: 48px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); outline: 1px solid rgba(216,192,143,.25); outline-offset: 10px; }
-    .xf-play {
-      position: absolute; z-index: 3; left: 50%; bottom: 26px; transform: translateX(-50%);
-      display: inline-flex; align-items: center; gap: 12px;
-      background: rgba(21,41,31,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      color: var(--x-ivory); border: 1px solid rgba(216,192,143,.5);
-      font-family: var(--f-body); font-weight: 400; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase;
-      padding: 14px 24px; transition: background .3s;
-    }
-    .xf-play:hover { background: var(--x-burgundy); }
-    .xf-play svg { width: 14px; height: 14px; }
-
-    /* ═══ 08 GIFT OF GIVING ═══ */
-    #xm-giving { padding: var(--py) var(--px); background: var(--x-ivory); }
-    .xgv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-    .xgv-mosaic { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; aspect-ratio: 1; }
-    .xgv-mosaic .x-media:first-child { grid-row: span 2; }
-    .xgv-txt .x-h2 { margin: 14px 0 20px; }
-    .xgv-txt .x-lede { margin-bottom: 16px; }
-    .xgv-txt .x-btn-row { margin-top: 32px; }
+    #grand-winter-affair { background: #fff; color: var(--x-ink); border-top: 1px solid rgba(184,149,90,.25); }
+    /* text left, gallery right (gallery still comes first on phones) */
+    /* Grand Winter Affair keeps the centred block: copy column + fixed-width gallery */
+    #grand-winter-affair .xp-grid { grid-template-columns: minmax(0, 1fr) var(--gal-w); }
+    #grand-winter-affair .xp-copy { justify-self: start; }
+    #grand-winter-affair .xp-visual { order: 2; }
 
     /* ═══ 09 DELIVERY ═══ */
-    #xm-delivery { padding: var(--py) var(--px); background: var(--x-ivory-2); border-top: 1px solid rgba(184,149,90,.3); }
+    #xm-delivery { padding: var(--py) var(--px); background: #fff; border-top: 1px solid rgba(184,149,90,.3); }
     #xm-delivery .x-h2 { margin-top: 14px; }
     #xm-delivery .x-body { margin-top: 14px; }
     .xdl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 52px 0 0; }
-    .xdl-card { background: var(--x-ivory); border: 1px solid rgba(184,149,90,.35); padding: 40px 30px 36px; text-align: center; }
+    .xdl-card { background: #fff; border: 1px solid rgba(184,149,90,.35); padding: 40px 30px 36px; text-align: center; }
     .xdl-ico { width: 46px; height: 46px; margin: 0 auto 20px; color: var(--x-burgundy); }
     .xdl-card h3 { font-family: var(--x-head); font-weight: 400; font-size: 1.1rem; letter-spacing: .14em; text-transform: uppercase; color: var(--x-forest); margin-bottom: 12px; }
     .xdl-card p { font-family: var(--x-sans); font-weight: 300; font-size: .95rem; line-height: 1.7; color: rgba(43,36,32,.72); }
-    .xdl-deadline { margin: 44px auto 0; max-width: 720px; background: var(--x-burgundy); color: var(--x-ivory); padding: 34px 30px; text-align: center; }
-    .xdl-deadline h3 { font-family: var(--x-head); font-weight: 400; font-size: clamp(1.05rem, 2vw, 1.4rem); letter-spacing: .12em; text-transform: uppercase; }
-    .xdl-deadline p { font-family: var(--x-serif); font-style: italic; font-size: 1.12rem; color: var(--x-gold-soft); margin: 10px 0 22px; }
-
-    /* ═══ 10 FINAL BANNER ═══ */
-    #xm-final { position: relative; overflow: hidden; color: var(--x-ivory); text-align: center; padding: calc(var(--py) * 1.15) var(--px); }
-    #xm-final > .x-media {
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(110% 80% at 50% 15%, rgba(216,192,143,.2), transparent 60%),
-        linear-gradient(160deg, var(--x-red) 0%, var(--x-red-deep) 100%);
-    }
-    #xm-final > .x-media::before { top: auto; bottom: 18px; transform: translateX(-50%); }
-    #xm-final::after { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at center, rgba(94,18,32,.35), rgba(94,18,32,.8)); pointer-events: none; }
-    .xfn-inner { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; }
-    #xm-final .x-h2 { color: var(--x-ivory); font-size: clamp(1.9rem, 4.4vw, 3.6rem); }
-    #xm-final .xh-tag { margin: 16px auto 12px; }
-    #xm-final .x-body { color: rgba(251,247,239,.85); max-width: 560px; margin: 0 auto; }
-    .xfn-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(216,192,143,.45); margin: 34px auto 22px; max-width: 620px; }
-    .xfn-prices div { background: var(--x-forest); padding: 20px 14px; }
-    .xfn-prices b { display: block; font-family: var(--f-body); font-weight: 700; font-size: .62rem; letter-spacing: .28em; color: var(--x-gold-soft); margin-bottom: 4px; }
-    .xfn-prices span { font-family: var(--f-display); font-size: 1.7rem; }
-    .xfn-note { font-family: var(--x-sans); font-size: .72rem; letter-spacing: .26em; text-transform: uppercase; color: rgba(251,247,239,.82); line-height: 2; }
-    .xfn-note strong { color: var(--x-gold-soft); font-weight: 500; }
-    #xm-final .x-btn-row { margin-top: 30px; }
+    /* same treatment as the three cards above: white, thin gold border */
+    .xdl-deadline { margin: 22px 0 0; background: #fff; border: 1px solid rgba(184,149,90,.35); color: var(--x-ink); padding: 40px 30px 38px; text-align: center; }
+    .xdl-deadline h3 { font-family: var(--x-head); font-weight: 400; font-size: clamp(1.05rem, 2vw, 1.4rem); letter-spacing: .12em; text-transform: uppercase; color: var(--x-forest); }
+    .xdl-deadline p { font-family: var(--x-serif); font-style: italic; font-size: 1.12rem; color: var(--x-burgundy); margin: 10px 0 24px; }
 
     /* ═══ 11 FAQ ═══ */
-    #xm-faq { padding: var(--py) var(--px); background: var(--x-ivory); }
+    #xm-faq { padding: var(--py) var(--px); background: #fff; border-top: 1px solid rgba(184,149,90,.25); }
     .xq-list { max-width: 820px; margin: 48px auto 0; border-top: 1px solid rgba(90,62,43,.18); }
     .xq-item { border-bottom: 1px solid rgba(90,62,43,.18); }
     .xq-item summary {
@@ -487,7 +421,7 @@
     .xm-sticky {
       display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 950;
       padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); gap: 8px;
-      background: rgba(251,247,239,.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      background: rgba(255,255,255,.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
       border-top: 1px solid rgba(184,149,90,.4);
       transform: translateY(110%); transition: transform .4s var(--ease);
     }
@@ -503,45 +437,42 @@
 
     /* ── Responsive ── */
     @media (max-width: 1100px) {
-      .xp-grid, .xgv-grid { gap: 48px; }
+      .xp-grid { gap: 56px; }
+      .xm-hamper { --gal-w: 380px; }
     }
     @media (max-width: 900px) {
-      .xp-grid, .xgv-grid, .xc-grid { grid-template-columns: 1fr; }
-      .xp-visual { position: static; }
+      .xp-grid, .xc-grid, #grand-winter-affair .xp-grid { grid-template-columns: minmax(0, 1fr); }
+      .xc-grid { max-width: 520px; }
+      .xp-visual { position: static; max-width: 460px; justify-self: center; }
+      #grand-winter-affair .xp-copy { justify-self: stretch; }
+      .xp-grid { gap: 44px; }
+      .xp-copy { max-width: none; padding-top: 0; }
       .xp-visual .x-media { aspect-ratio: 4/5; }
-      .xc-hero { aspect-ratio: 4/3; }
-      .xg-banner { aspect-ratio: 3/4; min-height: 0; }
+      #grand-winter-affair .xp-visual { order: 0; }
       .xdl-grid { grid-template-columns: 1fr; gap: 14px; }
+      .xdl-deadline { margin-top: 14px; }
       .xs-reel { grid-auto-columns: 68vw; }
       .xs-reel .x-media:nth-child(even) { margin-top: 28px; }
-      .xd-track { grid-auto-columns: 72vw; }
-      .xf-frame { aspect-ratio: 4/5; outline-offset: 6px; }
-      .xgv-mosaic { aspect-ratio: 4/5; }
       .xm-sticky { display: flex; }
       .xm-wa { display: none; }
       body.xmas footer { padding-bottom: 110px; }
-      /* room for the Christmas lights above the story heading */
-      #xm-story { padding-top: 84px; }
-      /* room for the hanging baubles above the film heading */
-      #xm-film { padding-top: 104px; }
-      .xh-inner { padding-left: 20px; padding-right: 20px; }
       .xp-name { font-size: clamp(1.8rem, 7vw, 2.4rem); }
     }
     @media (max-width: 560px) {
-      .xh-inner { padding-bottom: 60px; }
       .xc-card-body { padding: 26px 22px 28px; }
-      .xfn-prices { grid-template-columns: 1fr; }
       .x-btn-row .x-btn { width: 100%; }
       /* long CTA labels: tighter tracking so they sit on one or two clean lines */
       .x-btn { padding: 15px 18px; letter-spacing: .14em; line-height: 1.5; }
       .xm-sticky .x-btn { letter-spacing: .12em; font-size: .7rem; }
-      .xf-play { padding: 12px 16px; letter-spacing: .14em; font-size: .7rem; white-space: nowrap; bottom: 16px; }
-      .xh-prices { gap: 14px 22px; }
-      .xh-price span { font-size: 1.4rem; }
       .xp-meta { letter-spacing: .14em; line-height: 1.9; }
-      .xfn-note { letter-spacing: .16em; }
       .xdl-card { padding: 32px 22px 28px; }
       .xdl-deadline { padding: 30px 20px; }
+      /* bigger tap area for the gallery dots without changing how they look */
+      .xp-dots { gap: 0; }
+      .xp-dot { width: 18px; height: 18px; background: none !important; position: relative; }
+      .xp-dot::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: rgba(43,36,32,.22); transition: background .25s; }
+      .xp-dot.is-active::after { background: var(--x-burgundy); }
+      .xp-dot.is-active { transform: none; }
       .xq-item summary { padding: 20px 2px; }
     }
   </style>
@@ -583,34 +514,23 @@
   <main>
 
     <!-- ═══════════ 01 · HERO — A SEASON OF WONDER ═══════════ -->
-    <section id="xm-hero" data-dark data-hero-dark aria-label="A Season of Wonder">
-      <figure class="x-media" data-slot="Hero campaign film loop / photograph">
-        <video autoplay muted loop playsinline preload="metadata" poster="christmas-2026/oryn-patisserie-christmas-hamper-2026.jpg" aria-hidden="true" onerror="this.remove()">
-          <source src="christmas-2026/a-season-of-wonder-hero-loop.mp4" type="video/mp4" onerror="this.parentElement.remove()">
-        </video>
-      </figure>
-      <div class="xm-snow" aria-hidden="true"></div>
+    <section id="xm-hero" aria-label="A Season of Wonder">
       <div class="xh-inner">
-        <p class="x-eye xh-eye r">ORYN PATISSERIE PRESENTS</p>
-        <h1 class="xh-title r d1"><span class="xh-capA">A<svg class="xh-cap" viewBox="0 0 100 80" aria-hidden="true" focusable="false">
-          <g transform="translate(100 0) scale(-1 1)">
-          <path d="M12 62 C 20 32, 46 8, 72 12 C 86 14, 95 26, 93 42 C 87 32, 77 27, 67 30 C 71 40, 73 50, 73 62 Z" fill="#b3203a"/>
-          <path d="M12 62 C 20 32, 46 8, 72 12 C 60 16, 44 30, 36 62 Z" fill="#d23a52" opacity=".55"/>
-          <rect x="5" y="55" width="76" height="17" rx="8.5" fill="#fbf7ef"/>
-          <circle cx="93" cy="45" r="8.5" fill="#fbf7ef"/>
-          </g>
-        </svg></span> SEASON OF WONDER</h1>
-        <p class="xh-tag r d2">A little magic. A lot of warmth. A Christmas to remember.</p>
-        <p class="xh-body r d3">This Christmas, celebrate the little things that make the season special. Thoughtfully curated festive hampers, delightful treats and keepsakes — made to bring a little more wonder to every celebration.</p>
-        <div class="xh-prices r d3">
-          <a class="xh-price" href="#holiday-postcard"><b>THE HOLIDAY POSTCARD</b><span>₹1,199</span></a>
-          <a class="xh-price" href="#grand-winter-affair"><b>THE GRAND WINTER AFFAIR</b><span>₹1,999</span></a>
+        <div class="xh-left">
+          <h1 class="xh-title r d1">A Season of<br>Wonder</h1>
+          <p class="xh-tag r d2">A little magic. A lot of warmth. A Christmas to remember.</p>
+          <span class="xh-line r d2" aria-hidden="true"></span>
+          <p class="xh-body r d3">This Christmas, celebrate the little things that make the season special. Thoughtfully curated festive hampers, delightful treats and keepsakes — made to bring a little more wonder to every celebration.</p>
         </div>
-        <div class="x-btn-row xh-btns r d4">
-          <a href="#xm-collection" class="x-btn x-btn-gold" data-track="hero_explore_collection">EXPLORE THE CHRISTMAS COLLECTION</a>
-          <a href="#holiday-postcard" class="x-btn x-btn-line-light" data-track="hero_discover_hampers">DISCOVER OUR HAMPERS</a>
-        </div>
+
+        <figure class="xh-film x-media r d2">
+          <video autoplay muted loop playsinline preload="metadata" poster="christmas-2026/a-season-of-wonder-campaign-poster.jpg" aria-label="A Season of Wonder — Christmas campaign film">
+            <source src="christmas-2026/a-season-of-wonder-campaign-mobile.mp4" type="video/mp4" media="(max-width: 700px)">
+            <source src="christmas-2026/a-season-of-wonder-campaign.mp4" type="video/mp4">
+          </video>
+        </figure>
       </div>
+
       <span class="xh-scroll" aria-hidden="true"></span>
     </section>
 
@@ -632,32 +552,8 @@
       </div>
     </div>
 
-    <!-- ═══════════ 02 · THE STORY BEHIND THE SEASON ═══════════ -->
-    <section id="xm-story">
-      <div class="xm-lights" id="xmLights" aria-hidden="true"></div>
-      <div class="xs-head x-center">
-        <span class="x-eye r">THE STORY BEHIND THE SEASON</span>
-        <h2 class="x-h2 r d1">WHAT MAKES CHRISTMAS, CHRISTMAS?</h2>
-        <div class="x-rule r d1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></div>
-        <p class="x-body r d2">It's the warmth of coming together. The aroma of cinnamon and spice. The joy of sharing something delicious. The little traditions that turn ordinary moments into lasting memories.</p>
-        <p class="x-lede r d3">At Oryn, we believe Christmas lives in these little details.</p>
-      </div>
-
-      <div class="xs-reel" aria-label="Campaign moments">
-        <figure class="x-media zoom r"><img src="christmas-2026/story-01-christmas-toast.jpg" alt="Raising a glass over a candlelit Christmas table with Oryn Patisserie treats" loading="lazy" onerror="this.remove()"></figure>
-        <figure class="x-media warm zoom r d1"><img src="christmas-2026/story-02-citrus-spice-platter.jpg" alt="Dried orange slices, cinnamon and star anise on a festive Christmas table" loading="lazy" onerror="this.remove()"></figure>
-        <figure class="x-media zoom r d2"><img src="christmas-2026/story-03-christmas-grazing-board.jpg" alt="Christmas grazing board with cheese, figs and olives beside red candles" loading="lazy" onerror="this.remove()"></figure>
-        <figure class="x-media warm zoom r d3"><img src="christmas-2026/story-04-christmas-cookies-table.jpg" alt="Oryn Patisserie Christmas cookies on a cake stand at a styled Christmas table" loading="lazy" onerror="this.remove()"></figure>
-        <figure class="x-media zoom r d4"><img src="christmas-2026/story-05-christmas-gift-boxes.jpg" alt="Oryn Patisserie A Season of Wonder Christmas gift boxes" loading="lazy" onerror="this.remove()"></figure>
-      </div>
-
-      <div class="xs-close x-center">
-        <p class="x-body r">A Season of Wonder — a festive collection created to make gifting, gathering and celebrating a little more memorable.</p>
-      </div>
-    </section>
-
     <!-- ═══════════ 03 · INTRODUCING THE CHRISTMAS COLLECTION ═══════════ -->
-    <section id="xm-collection" data-dark>
+    <section id="xm-collection">
       <div class="x-wrap">
         <div class="x-center">
           <span class="x-eye r">INTRODUCING THE CHRISTMAS COLLECTION</span>
@@ -666,11 +562,10 @@
           <p class="x-body r d3">Discover two Christmas hampers from our A Season of Wonder collection — each designed to make gifting a little more special.</p>
         </div>
 
-        <figure class="x-media xc-hero r" data-slot="Both hampers, side by side — oryn-patisserie-christmas-hamper-2026.jpg"><img src="christmas-2026/oryn-patisserie-christmas-hamper-2026.jpg" alt="Oryn Patisserie A Season of Wonder Christmas hamper collection." loading="lazy" onerror="this.remove()"></figure>
 
-        <div class="xc-grid">
+        <div class="xc-grid xc-grid-top">
           <article class="xc-card r">
-            <a href="#holiday-postcard" class="x-media ivory zoom" data-slot="The Holiday Postcard" aria-label="The Holiday Postcard"><img src="christmas-2026/the-holiday-postcard-christmas-hamper.jpg" alt="The Holiday Postcard Christmas hamper priced at ₹1,199." loading="lazy" onerror="this.remove()"></a>
+            <a href="#holiday-postcard" class="x-media ivory zoom" data-slot="The Holiday Postcard" aria-label="The Holiday Postcard"><img src="christmas-2026/postcard-01-writing-christmas-card.jpg" alt="The Holiday Postcard Christmas hamper priced at ₹1,199." loading="lazy" onerror="this.remove()"></a>
             <div class="xc-card-body">
               <h3 class="xc-name">THE HOLIDAY POSTCARD</h3>
               <p class="xc-mood">A little box of Christmas cheer.</p>
@@ -682,7 +577,7 @@
             </div>
           </article>
           <article class="xc-card r d1">
-            <a href="#grand-winter-affair" class="x-media warm zoom" data-slot="The Grand Winter Affair" aria-label="The Grand Winter Affair"><img src="christmas-2026/the-grand-winter-affair-christmas-hamper.jpg" alt="The Grand Winter Affair premium Christmas hamper priced at ₹1,999." loading="lazy" onerror="this.remove()"></a>
+            <a href="#grand-winter-affair" class="x-media warm zoom" data-slot="The Grand Winter Affair" aria-label="The Grand Winter Affair"><img src="christmas-2026/gwa-01-opening-the-hamper.jpg" alt="The Grand Winter Affair premium Christmas hamper priced at ₹1,999." loading="lazy" onerror="this.remove()"></a>
             <div class="xc-card-body">
               <h3 class="xc-name">THE GRAND WINTER AFFAIR</h3>
               <p class="xc-mood">A grander celebration of festive indulgence.</p>
@@ -696,7 +591,7 @@
         </div>
 
         <div class="x-center xc-cta r">
-          <a href="#holiday-postcard" class="x-btn x-btn-line-light" data-track="explore_both_hampers">EXPLORE BOTH HAMPERS</a>
+          <a href="#holiday-postcard" class="x-btn x-btn-line" data-track="explore_both_hampers">EXPLORE BOTH HAMPERS</a>
         </div>
       </div>
     </section>
@@ -704,13 +599,22 @@
     <!-- ═══════════ 04 · THE HOLIDAY POSTCARD ═══════════ -->
     <section id="holiday-postcard" class="xm-hamper">
       <div class="x-wrap xp-grid">
-        <div class="xp-visual">
-          <figure class="x-media ivory r" data-slot="The Holiday Postcard — hamper photograph or unboxing video"><img src="christmas-2026/the-holiday-postcard-christmas-hamper.jpg" alt="The Holiday Postcard Christmas hamper priced at ₹1,199." loading="lazy" onerror="this.remove()"></figure>
-          <div class="xp-thumbs">
-            <figure class="x-media warm r d1" data-slot="Plum cake"><img src="christmas-2026/oryn-christmas-plum-cake.jpg" alt="Traditional Christmas plum cake from Oryn Patisserie." loading="lazy" onerror="this.remove()"></figure>
-            <figure class="x-media r d2" data-slot="Stocking &amp; ornament"><img src="christmas-2026/postcard-keepsakes.jpg" alt="Festive Christmas stocking and wooden Christmas ornament" loading="lazy" onerror="this.remove()"></figure>
-            <figure class="x-media warm r d3" data-slot="Chocolate bark"><img src="christmas-2026/oryn-christmas-chocolate-bark.jpg" alt="Christmas chocolate bark from Oryn Patisserie" loading="lazy" onerror="this.remove()"></figure>
-          </div>
+        <div class="xp-visual" data-gallery>
+          <figure class="x-media ivory xp-stage r" tabindex="0" aria-roledescription="carousel" aria-label="The Holiday Postcard photos">
+            <div class="xp-track">
+              <div class="xp-slide xp-reel" role="group" aria-roledescription="slide" aria-label="1 of 7" data-thumb="christmas-2026/postcard-00-reel-thumb.jpg"><video src="christmas-2026/postcard-00-reel.mp4" poster="christmas-2026/postcard-00-reel-poster.jpg" muted loop playsinline preload="metadata" aria-label="The Holiday Postcard — reel"></video><button type="button" class="xp-sound" aria-label="Turn sound on" aria-pressed="false"><svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg><svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg></button></div>
+              <div class="xp-slide" role="group" aria-roledescription="slide" aria-label="2 of 7"><img src="christmas-2026/postcard-02-plum-cake.jpg" alt="Traditional Christmas Plum Cake — 350g, from The Holiday Postcard hamper" loading="lazy" draggable="false"></div>
+              <div class="xp-slide" role="group" aria-roledescription="slide" aria-label="3 of 7"><img src="christmas-2026/postcard-07-christmas-stocking.jpg" alt="Festive Christmas Stocking from The Holiday Postcard hamper" loading="lazy" draggable="false"></div>
+              <div class="xp-slide" role="group" aria-roledescription="slide" aria-label="4 of 7"><img src="christmas-2026/postcard-05-wooden-ornaments.jpg" alt="Wooden Christmas Ornaments from The Holiday Postcard hamper" loading="lazy" draggable="false"></div>
+              <div class="xp-slide" role="group" aria-roledescription="slide" aria-label="5 of 7"><img src="christmas-2026/postcard-08-greeting-card.jpg" alt="Christmas Greeting Card from The Holiday Postcard hamper" loading="lazy" draggable="false"></div>
+              <div class="xp-slide" role="group" aria-roledescription="slide" aria-label="6 of 7"><img src="christmas-2026/postcard-03-recipe-card.jpg" alt="Specially Curated Recipe Card from The Holiday Postcard hamper" loading="lazy" draggable="false"></div>
+              <div class="xp-slide" role="group" aria-roledescription="slide" aria-label="7 of 7"><img src="christmas-2026/postcard-04-chocolate-bark.jpg" alt="Christmas Chocolate Bark from The Holiday Postcard hamper" loading="lazy" draggable="false"></div>
+            </div>
+            <button type="button" class="xp-arrow xp-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="xp-arrow xp-next" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button>
+          </figure>
+          <div class="xp-dots" role="tablist" aria-label="Choose photo"></div>
+            <div class="xp-tiles" aria-label="All photos"></div>
         </div>
 
         <div class="xp-copy">
@@ -745,31 +649,34 @@
     </section>
 
     <!-- ═══════════ 05 · THE GRAND WINTER AFFAIR ═══════════ -->
-    <section id="grand-winter-affair" class="xm-hamper" data-dark>
-      <div class="xg-banner">
-        <figure class="x-media warm" data-slot="The Grand Winter Affair — full-width editorial photograph / unboxing video">
-          <img src="christmas-2026/the-grand-winter-affair-christmas-hamper.jpg" alt="The Grand Winter Affair premium Christmas hamper priced at ₹1,999." loading="lazy" onerror="this.remove()">
-        </figure>
-        <div class="xg-banner-txt">
-          <span class="x-eye r">A SEASON OF WONDER</span>
-          <h2 class="xp-name r d1">THE GRAND WINTER AFFAIR</h2>
-          <p class="xp-mood r d2">A grander way to make Christmas merry.</p>
-        </div>
-      </div>
-
+    <section id="grand-winter-affair" class="xm-hamper">
       <div class="xg-body">
         <div class="x-wrap xp-grid">
-          <div class="xp-visual">
-            <figure class="x-media warm r" data-slot="Hamper open, contents arranged"><img src="christmas-2026/grand-winter-affair-open.jpg" alt="The Grand Winter Affair hamper open with its contents arranged" loading="lazy" onerror="this.remove()"></figure>
-            <div class="xp-thumbs">
-              <figure class="x-media r d1" data-slot="Lebkuchen close-up"><img src="christmas-2026/oryn-chocolate-dipped-lebkuchen-cookies.jpg" alt="Chocolate-dipped Lebkuchen cookies from Oryn Patisserie" loading="lazy" onerror="this.remove()"></figure>
-              <figure class="x-media warm r d2" data-slot="Citrus &amp; spice infusion"><img src="christmas-2026/oryn-christmas-citrus-spice-infusion.jpg" alt="Christmas Citrus &amp; Spice Infusion" loading="lazy" onerror="this.remove()"></figure>
-              <figure class="x-media r d3" data-slot="Plum cake close-up"><img src="christmas-2026/oryn-christmas-plum-cake-detail.jpg" alt="Traditional Christmas plum cake from Oryn Patisserie." loading="lazy" onerror="this.remove()"></figure>
-            </div>
+          <div class="xp-visual" data-gallery>
+            <figure class="x-media warm xp-stage r" tabindex="0" aria-roledescription="carousel" aria-label="The Grand Winter Affair photos">
+              <div class="xp-track">
+                <div class="xp-slide xp-reel" role="group" aria-roledescription="slide" aria-label="1 of 9" data-thumb="christmas-2026/gwa-00-reel-thumb.jpg"><video src="christmas-2026/gwa-00-reel.mp4" poster="christmas-2026/gwa-00-reel-poster.jpg" muted loop playsinline preload="metadata" aria-label="The Grand Winter Affair — reel"></video><button type="button" class="xp-sound" aria-label="Turn sound on" aria-pressed="false"><svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg><svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg></button></div>
+                <div class="xp-slide" role="group" aria-roledescription="slide" aria-label="2 of 9"><img src="christmas-2026/gwa-02-plum-cake.jpg" alt="Traditional Christmas Plum Cake — 350g, from The Grand Winter Affair hamper" loading="lazy" draggable="false"></div>
+                <div class="xp-slide" role="group" aria-roledescription="slide" aria-label="3 of 9"><img src="christmas-2026/gwa-03-lebkuchen-cookies.jpg" alt="Chocolate-Dipped Lebkuchen Cookies from The Grand Winter Affair hamper" loading="lazy" draggable="false"></div>
+                <div class="xp-slide" role="group" aria-roledescription="slide" aria-label="4 of 9"><img src="christmas-2026/gwa-04-chocolate-bark.jpg" alt="Christmas Chocolate Bark from The Grand Winter Affair hamper" loading="lazy" draggable="false"></div>
+                <div class="xp-slide" role="group" aria-roledescription="slide" aria-label="5 of 9"><img src="christmas-2026/gwa-05-citrus-spice-infusion.jpg" alt="Christmas Citrus &amp; Spice Infusion from The Grand Winter Affair hamper" loading="lazy" draggable="false"></div>
+                <div class="xp-slide" role="group" aria-roledescription="slide" aria-label="6 of 9"><img src="christmas-2026/gwa-06-christmas-stocking.jpg" alt="Festive Christmas Stocking from The Grand Winter Affair hamper" loading="lazy" draggable="false"></div>
+                <div class="xp-slide" role="group" aria-roledescription="slide" aria-label="7 of 9"><img src="christmas-2026/gwa-07-wooden-ornaments.jpg" alt="Wooden Christmas Ornaments from The Grand Winter Affair hamper" loading="lazy" draggable="false"></div>
+                <div class="xp-slide" role="group" aria-roledescription="slide" aria-label="8 of 9"><img src="christmas-2026/gwa-08-greeting-card.jpg" alt="Christmas Greeting Card from The Grand Winter Affair hamper" loading="lazy" draggable="false"></div>
+                <div class="xp-slide" role="group" aria-roledescription="slide" aria-label="9 of 9"><img src="christmas-2026/gwa-09-recipe-card.jpg" alt="Specially Curated Recipe Card from The Grand Winter Affair hamper" loading="lazy" draggable="false"></div>
+              </div>
+              <button type="button" class="xp-arrow xp-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button type="button" class="xp-arrow xp-next" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button>
+            </figure>
+            <div class="xp-dots" role="tablist" aria-label="Choose photo"></div>
+            <div class="xp-tiles" aria-label="All photos"></div>
           </div>
 
           <div class="xp-copy">
-              <p class="x-lede r" style="color:var(--x-gold-soft)">For the ones who make every celebration special.</p>
+              <span class="x-eye r">A SEASON OF WONDER</span>
+              <h2 class="xp-name r d1">THE GRAND WINTER AFFAIR</h2>
+              <p class="xp-mood r d2">A grander way to make Christmas merry.</p>
+              <p class="x-lede r">For the ones who make every celebration special.</p>
               <p class="x-body r d1" style="margin-top:14px">The Grand Winter Affair is our thoughtfully curated festive hamper, bringing together indulgent Christmas treats, seasonal flavours and beautiful keepsakes.</p>
               <p class="x-body r d2">A little more to savour. A little more to share. And a little more wonder in every detail.</p>
 
@@ -788,7 +695,7 @@
               </ol>
 
               <div class="xp-buy r">
-                <a href="order.html" class="x-btn x-btn-gold" data-track="order_grand_winter_affair"
+                <a href="order.html" class="x-btn x-btn-burgundy" data-track="order_grand_winter_affair"
                    data-add-to-cart="true" data-cart-sku="XMAS26-GRAND" data-cart-name="The Grand Winter Affair" data-cart-price="1999" data-cart-details="A Season of Wonder · Christmas 2026 · Free Pan-India Shipping · Delivered by 24 December">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-1.5-3-5-3.5-5-1.2C7 8 9.5 8 12 8zm0 0c1.5-3 5-3.5 5-1.2C17 8 14.5 8 12 8z"/></svg>
                   ORDER YOUR GRAND WINTER AFFAIR
@@ -800,117 +707,26 @@
       </div>
     </section>
 
-    <!-- ═══════════ 06 · A CLOSER LOOK AT THE MAGIC ═══════════ -->
-    <section id="xm-closer">
+    <!-- ═══════════ 02 · THE STORY BEHIND THE SEASON ═══════════ -->
+    <section id="xm-story">
       <div class="xs-head x-center">
-        <span class="x-eye r">A CLOSER LOOK AT THE MAGIC</span>
-        <h2 class="x-h2 r d1">THE LITTLE DETAILS MAKE IT SPECIAL</h2>
-        <p class="x-body r d2" style="margin-top:18px">From festive flavours to keepsakes you'll bring out year after year, every detail has been thoughtfully chosen to make this Christmas feel a little more wonderful.</p>
+        <span class="x-eye r">THE STORY BEHIND THE SEASON</span>
+        <h2 class="x-h2 r d1">WHAT MAKES CHRISTMAS, CHRISTMAS?</h2>
+        <div class="x-rule r d1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></div>
+        <p class="x-body r d2">It's the warmth of coming together. The aroma of cinnamon and spice. The joy of sharing something delicious. The little traditions that turn ordinary moments into lasting memories.</p>
+        <p class="x-lede r d3">At Oryn, we believe Christmas lives in these little details.</p>
       </div>
 
-      <div class="xd-track" id="xdTrack" aria-label="Product details gallery">
-        <figure class="xd-item r">
-          <div class="x-media warm" data-slot="Traditional Christmas Plum Cake"><img src="christmas-2026/oryn-christmas-plum-cake.jpg" alt="Traditional Christmas plum cake from Oryn Patisserie." loading="lazy" onerror="this.remove()"></div>
-          <figcaption><b>Traditional Christmas Plum Cake</b><span>A Christmas classic, made for sharing.</span></figcaption>
-        </figure>
-        <figure class="xd-item r d1">
-          <div class="x-media" data-slot="Chocolate-Dipped Lebkuchen Cookies"><img src="christmas-2026/oryn-chocolate-dipped-lebkuchen-cookies.jpg" alt="Chocolate-dipped Lebkuchen cookies from Oryn Patisserie" loading="lazy" onerror="this.remove()"></div>
-          <figcaption><b>Chocolate-Dipped Lebkuchen Cookies</b><span>A little spice, a little chocolate, a lot of festive cheer.</span></figcaption>
-        </figure>
-        <figure class="xd-item r d2">
-          <div class="x-media warm" data-slot="Christmas Chocolate Bark"><img src="christmas-2026/oryn-christmas-chocolate-bark.jpg" alt="Christmas chocolate bark from Oryn Patisserie" loading="lazy" onerror="this.remove()"></div>
-          <figcaption><b>Christmas Chocolate Bark</b><span>Sweet moments, beautifully wrapped.</span></figcaption>
-        </figure>
-        <figure class="xd-item r d3">
-          <div class="x-media" data-slot="Christmas Citrus &amp; Spice Infusion"><img src="christmas-2026/oryn-christmas-citrus-spice-infusion.jpg" alt="Christmas Citrus &amp; Spice Infusion" loading="lazy" onerror="this.remove()"></div>
-          <figcaption><b>Christmas Citrus &amp; Spice Infusion</b><span>The comforting aromas of the season.</span></figcaption>
-        </figure>
-        <figure class="xd-item r d4">
-          <div class="x-media warm" data-slot="Festive Christmas Stocking"><img src="christmas-2026/oryn-festive-christmas-stocking.jpg" alt="Festive Christmas stocking keepsake" loading="lazy" onerror="this.remove()"></div>
-          <figcaption><b>Festive Christmas Stocking</b><span>Keepsakes that make Christmas last a little longer.</span></figcaption>
-        </figure>
-        <figure class="xd-item r">
-          <div class="x-media" data-slot="Wooden Christmas Ornament"><img src="christmas-2026/oryn-wooden-christmas-ornament.jpg" alt="Wooden Christmas ornament keepsake" loading="lazy" onerror="this.remove()"></div>
-          <figcaption><b>Wooden Christmas Ornament</b></figcaption>
-        </figure>
-        <figure class="xd-item r d1">
-          <div class="x-media ivory" data-slot="Christmas Greeting Card &amp; Recipe Card"><img src="christmas-2026/oryn-christmas-greeting-and-recipe-card.jpg" alt="Christmas greeting card and specially curated recipe card" loading="lazy" onerror="this.remove()"></div>
-          <figcaption><b>Christmas Greeting Card and Recipe Card</b></figcaption>
-        </figure>
+      <div class="xs-reel" aria-label="Campaign moments">
+        <figure class="x-media zoom r"><img src="christmas-2026/story-01-christmas-toast.jpg" alt="Raising a glass over a candlelit Christmas table with Oryn Patisserie treats" loading="lazy" onerror="this.remove()"></figure>
+        <figure class="x-media warm zoom r d1"><img src="christmas-2026/story-02-citrus-spice-platter.jpg" alt="Dried orange slices, cinnamon and star anise on a festive Christmas table" loading="lazy" onerror="this.remove()"></figure>
+        <figure class="x-media zoom r d2"><img src="christmas-2026/story-03-christmas-grazing-board.jpg" alt="Christmas grazing board with cheese, figs and olives beside red candles" loading="lazy" onerror="this.remove()"></figure>
+        <figure class="x-media warm zoom r d3"><img src="christmas-2026/story-04-christmas-cookies-table.jpg" alt="Oryn Patisserie Christmas cookies on a cake stand at a styled Christmas table" loading="lazy" onerror="this.remove()"></figure>
+        <figure class="x-media zoom r d4"><img src="christmas-2026/story-05-christmas-gift-boxes.jpg" alt="Oryn Patisserie A Season of Wonder Christmas gift boxes" loading="lazy" onerror="this.remove()"></figure>
       </div>
-      <div class="xd-nav">
-        <button type="button" data-xd="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" data-xd="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-    </section>
 
-    <!-- ═══════════ 07 · THE SEASON, THROUGH OUR LENS ═══════════ -->
-    <section id="xm-film" data-dark>
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-        <defs>
-          <radialGradient id="xmBallRed" cx="35%" cy="32%" r="70%">
-            <stop offset="0" stop-color="#e5566b"/>
-            <stop offset=".45" stop-color="#a8243a"/>
-            <stop offset="1" stop-color="#4a0c16"/>
-          </radialGradient>
-          <linearGradient id="xmBallCap" x1="0" x2="1">
-            <stop offset="0" stop-color="#8a6a35"/>
-            <stop offset=".5" stop-color="#e2c787"/>
-            <stop offset="1" stop-color="#8a6a35"/>
-          </linearGradient>
-          <symbol id="xmBall" viewBox="0 0 60 72">
-            <circle cx="30" cy="4" r="3.2" fill="none" stroke="#d8c08f" stroke-width="1.4"/>
-            <rect x="23" y="6" width="14" height="9" rx="1.5" fill="url(#xmBallCap)"/>
-            <circle cx="30" cy="42" r="28" fill="url(#xmBallRed)"/>
-            <path d="M3.5 46 Q30 54 56.5 46" fill="none" stroke="#d8c08f" stroke-width="1.1" opacity=".55"/>
-            <ellipse cx="20" cy="30" rx="7" ry="10" fill="#fff" opacity=".22" transform="rotate(30 20 30)"/>
-          </symbol>
-        </defs>
-      </svg>
-      <div class="xm-baubles" aria-hidden="true">
-        <span class="xb" style="--x:4%;--len:70px;--s:58px;--d:0s;--t:5.2s"><svg viewBox="0 0 60 72"><use href="#xmBall"/></svg></span>
-        <span class="xb" style="--x:11%;--len:190px;--s:40px;--d:-1.4s;--t:4.4s"><svg viewBox="0 0 60 72"><use href="#xmBall"/></svg></span>
-        <span class="xb" style="--x:calc(87% - 20px);--len:140px;--s:46px;--d:-2.1s;--t:4.8s"><svg viewBox="0 0 60 72"><use href="#xmBall"/></svg></span>
-        <span class="xb" style="--x:calc(95% - 30px);--len:40px;--s:62px;--d:-.7s;--t:5.6s"><svg viewBox="0 0 60 72"><use href="#xmBall"/></svg></span>
-      </div>
-      <div class="x-wrap">
-        <div class="x-center">
-          <span class="x-eye r">THE SEASON, THROUGH OUR LENS</span>
-          <h2 class="x-h2 r d1">CHRISTMAS IS A FEELING.<br>THIS IS OURS.</h2>
-          <p class="x-body r d2">A season of little moments, familiar traditions, festive tables and thoughtful gifts.</p>
-          <p class="x-body r d2">Step into the world of Oryn Patisserie's A Season of Wonder.</p>
-        </div>
-        <div class="xf-frame r d3">
-          <figure class="x-media warm" style="position:absolute;inset:0" data-slot="A Season of Wonder — campaign film">
-            <video id="xmFilm" autoplay muted loop playsinline preload="metadata" poster="christmas-2026/oryn-patisserie-christmas-hamper-2026.jpg" onerror="this.remove()">
-              <source src="christmas-2026/a-season-of-wonder-campaign-film.mp4" type="video/mp4" onerror="this.parentElement.remove()">
-            </video>
-          </figure>
-          <button type="button" class="xf-play" id="xmFilmBtn" data-track="play_campaign_film">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
-            <span>PLAY THE CAMPAIGN FILM</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ 08 · THE GIFT OF GIVING ═══════════ -->
-    <section id="xm-giving">
-      <div class="x-wrap xgv-grid">
-        <div class="xgv-mosaic">
-          <figure class="x-media warm zoom r" data-slot="Hampers beneath a Christmas tree"><img src="christmas-2026/giving-hampers-under-tree.jpg" alt="Oryn Christmas hampers beneath a Christmas tree" loading="lazy" onerror="this.remove()"></figure>
-          <figure class="x-media zoom r d1" data-slot="A gift being handed over"><img src="christmas-2026/giving-handing-over-gift.jpg" alt="A person handing over an Oryn Christmas hamper" loading="lazy" onerror="this.remove()"></figure>
-          <figure class="x-media ivory zoom r d2" data-slot="Packaging &amp; gift details"><img src="christmas-2026/giving-packaging-details.jpg" alt="Close-up of Oryn Christmas packaging and gift details" loading="lazy" onerror="this.remove()"></figure>
-        </div>
-        <div class="xgv-txt">
-          <span class="x-eye r">THE GIFT OF GIVING</span>
-          <h2 class="x-h2 r d1">MAKE SOMEONE'S CHRISTMAS A LITTLE MORE WONDERFUL.</h2>
-          <p class="x-lede r d2">For family, friends, hosts, colleagues or someone who deserves a little extra love.</p>
-          <p class="x-body r d3">Whether it's a thoughtful gesture or the centrepiece of a festive celebration, an Oryn Christmas hamper is a beautiful way to make someone feel remembered.</p>
-          <div class="x-btn-row r d4">
-            <a href="#xm-collection" class="x-btn x-btn-burgundy" data-track="find_your_christmas_gift">FIND YOUR CHRISTMAS GIFT</a>
-          </div>
-        </div>
+      <div class="xs-close x-center">
+        <p class="x-body r">A Season of Wonder — a festive collection created to make gifting, gathering and celebrating a little more memorable.</p>
       </div>
     </section>
 
@@ -941,32 +757,14 @@
           </div>
         </div>
 
-        <div class="xdl-deadline r" data-dark>
+        <div class="xdl-deadline r">
           <h3>PRE-BOOKINGS CLOSE ON 18 DECEMBER 2026.</h3>
           <p>Make sure your Christmas gifting is sorted before the festive rush.</p>
-          <a href="#xm-collection" class="x-btn x-btn-gold" data-track="reserve_your_hamper">RESERVE YOUR HAMPER NOW</a>
+          <a href="#xm-collection" class="x-btn x-btn-burgundy" data-track="reserve_your_hamper">RESERVE YOUR HAMPER NOW</a>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════ 10 · FINAL CONVERSION BANNER ═══════════ -->
-    <section id="xm-final" data-dark>
-      <figure class="x-media warm" data-slot="Both hampers together — warm festive background"><img src="christmas-2026/oryn-patisserie-christmas-hampers-together.jpg" alt="Oryn Patisserie A Season of Wonder Christmas hamper collection." loading="lazy" onerror="this.remove()"></figure>
-      <div class="xfn-inner">
-        <h2 class="x-h2 r">MAKE THIS CHRISTMAS ONE TO REMEMBER.</h2>
-        <p class="xh-tag r d1">A little wonder, thoughtfully wrapped and ready to be shared.</p>
-        <p class="x-body r d2">Explore the Oryn Patisserie Christmas collection and send a little festive magic to someone special.</p>
-        <div class="xfn-prices r d3">
-          <div><b>THE HOLIDAY POSTCARD</b><span>₹1,199</span></div>
-          <div><b>THE GRAND WINTER AFFAIR</b><span>₹1,999</span></div>
-        </div>
-        <p class="xfn-note r d3"><strong>PRE-BOOKINGS CLOSE: 18 DECEMBER 2026</strong></p>
-        <p class="xfn-note r d3">FREE PAN-INDIA SHIPPING | DELIVERY BY 24 DECEMBER</p>
-        <div class="x-btn-row r d4" style="justify-content:center">
-          <a href="#xm-collection" class="x-btn x-btn-gold" data-track="shop_christmas_collection">SHOP THE CHRISTMAS COLLECTION</a>
-        </div>
-      </div>
-    </section>
 
     <!-- ═══════════ 11 · FAQ ═══════════ -->
     <section id="xm-faq">
@@ -1113,77 +911,100 @@
         });
       });
 
-      /* ── Light snowfall in hero ── */
-      const snow = document.querySelector('.xm-snow');
-      if (snow && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const count = innerWidth < 700 ? 22 : 46;
-        for (let i = 0; i < count; i++) {
-          const f = document.createElement('i');
-          const size = 2 + Math.random() * 4;
-          f.style.left = (Math.random() * 100) + '%';
-          f.style.width = f.style.height = size + 'px';
-          f.style.opacity = (.35 + Math.random() * .55).toFixed(2);
-          f.style.animationDuration = (9 + Math.random() * 12).toFixed(1) + 's';
-          f.style.animationDelay = (-Math.random() * 20).toFixed(1) + 's';
-          f.style.setProperty('--dx', (Math.random() * 80 - 40).toFixed(0) + 'px');
-          snow.appendChild(f);
-        }
-      }
-
-      /* ── Christmas lights: scalloped wire with twinkling bulbs, redrawn on resize ── */
-      const lights = document.getElementById('xmLights');
-      if (lights) {
-        const colours = ['#c8283f', '#e2b34a', '#2f7a4f', '#e0782f', '#8c1d2e'];
-        const drawLights = () => {
-          const w = lights.clientWidth, span = w < 700 ? 90 : 130, sag = w < 700 ? 22 : 30;
-          const n = Math.max(3, Math.round(w / span)), seg = w / n;
-          let wire = 'M0 2', bulbs = '';
-          for (let i = 0; i < n; i++) {
-            const x0 = i * seg, x1 = x0 + seg;
-            wire += ` Q ${x0 + seg / 2} ${2 + sag * 2} ${x1} 2`;
-            // three bulbs per scallop, placed on the curve
-            [0.25, 0.5, 0.75].forEach((t, k) => {
-              const x = x0 + seg * t, y = 2 + 2 * t * (1 - t) * sag * 2;
-              const c = colours[(i * 3 + k) % colours.length];
-              const rot = (t - 0.5) * -50, delay = (((i * 3 + k) * 0.37) % 2.6).toFixed(2);
-              bulbs += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)})">
-                <circle class="bulb" cx="0" cy="16" r="11" fill="${c}" opacity=".22" style="animation-delay:${delay}s;filter:blur(4px)"/>
-                <rect class="cap" x="-2.6" y="0" width="5.2" height="5" rx="1"/>
-                <ellipse class="bulb" cx="0" cy="11.5" rx="4.2" ry="7" fill="${c}" style="animation-delay:${delay}s"/>
-              </g>`;
-            });
-          }
-          lights.innerHTML = `<svg viewBox="0 0 ${w} 96" preserveAspectRatio="none"><path class="wire" d="${wire}"/>${bulbs}</svg>`;
-        };
-        drawLights();
-        let lt; addEventListener('resize', () => { clearTimeout(lt); lt = setTimeout(drawLights, 150); });
-      }
-
-      /* ── Gallery arrows ── */
-      const track = document.getElementById('xdTrack');
-      document.querySelectorAll('[data-xd]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const step = track.querySelector('.xd-item').getBoundingClientRect().width + 22;
-          track.scrollBy({ left: step * Number(btn.dataset.xd), behavior: 'smooth' });
+      /* ── Hamper photo carousel: swipe, hover arrows (desktop) or tap a dot.
+         The first slide is a reel: it plays muted while shown; changing photo pauses it and stops its sound. ── */
+      document.querySelectorAll('[data-gallery]').forEach(gal => {
+        const stage = gal.querySelector('.xp-stage');
+        const track = gal.querySelector('.xp-track');
+        const slides = gal.querySelectorAll('.xp-slide');
+        const prev = gal.querySelector('.xp-prev'), next = gal.querySelector('.xp-next');
+        const dotsWrap = gal.querySelector('.xp-dots');
+        const dots = [...slides].map((_, k) => {
+          const d = document.createElement('button');
+          d.type = 'button'; d.className = 'xp-dot'; d.setAttribute('role', 'tab');
+          d.setAttribute('aria-label', 'Photo ' + (k + 1) + ' of ' + slides.length);
+          d.addEventListener('click', () => goTo(k));
+          dotsWrap.appendChild(d);
+          return d;
         });
+        const tilesWrap = gal.querySelector('.xp-tiles');
+        tilesWrap.style.setProperty('--n', slides.length);
+        const tiles = [...slides].map((sl, k) => {
+          const t = document.createElement('button');
+          t.type = 'button'; t.className = 'xp-tile';
+          t.setAttribute('aria-label', 'Show photo ' + (k + 1) + ' of ' + slides.length);
+          const im = document.createElement('img');
+          im.src = sl.dataset.thumb || sl.querySelector('img').getAttribute('src').replace(/\.jpg$/, '-thumb.jpg');
+          if (sl.classList.contains('xp-reel')) t.classList.add('is-reel');
+          im.alt = ''; im.loading = 'lazy';
+          t.appendChild(im);
+          t.addEventListener('click', () => goTo(k));
+          tilesWrap.appendChild(t);
+          return t;
+        });
+        let index = 0, inView = false;
+        const setSound = (btn, on) => {
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          btn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+        };
+        /* only the reel on screen plays; moving away pauses it and turns its sound off */
+        const syncReels = () => slides.forEach((sl, k) => {
+          const v = sl.querySelector('video');
+          if (!v) return;
+          if (k === index && inView) { const pr = v.play(); if (pr) pr.catch(() => {}); }
+          else {
+            v.pause();
+            if (k !== index) { v.muted = true; const b = sl.querySelector('.xp-sound'); if (b) setSound(b, false); }
+          }
+        });
+        gal.querySelectorAll('.xp-sound').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            const v = btn.parentElement.querySelector('video');
+            v.muted = !v.muted;
+            setSound(btn, !v.muted);
+            if (v.paused) { const pr = v.play(); if (pr) pr.catch(() => {}); }
+          });
+        });
+        new IntersectionObserver(es => { inView = es[0].isIntersecting; syncReels(); }, { threshold: 0.4 }).observe(stage);
+        function goTo(i) {
+          index = Math.max(0, Math.min(slides.length - 1, i));
+          syncReels();
+          track.style.transform = 'translateX(' + (-index * 100) + '%)';
+          dots.forEach((d, k) => { d.classList.toggle('is-active', k === index); d.setAttribute('aria-selected', k === index); });
+          tiles.forEach((t, k) => t.classList.toggle('is-active', k === index));
+          const tile = tiles[index];
+          if (tilesWrap.scrollWidth > tilesWrap.clientWidth) tilesWrap.scrollTo({ left: tile.offsetLeft - tilesWrap.clientWidth / 2 + tile.clientWidth / 2, behavior: 'smooth' });
+          prev.disabled = index === 0; next.disabled = index === slides.length - 1;
+        }
+        prev.addEventListener('click', () => goTo(index - 1));
+        next.addEventListener('click', () => goTo(index + 1));
+        stage.addEventListener('keydown', e => {
+          if (e.key === 'ArrowLeft') goTo(index - 1);
+          if (e.key === 'ArrowRight') goTo(index + 1);
+        });
+        let startX = null, dx = 0;
+        stage.addEventListener('pointerdown', e => {
+          if (e.target.closest('.xp-arrow, .xp-sound')) return;
+          startX = e.clientX; dx = 0; track.classList.add('is-dragging');
+        });
+        addEventListener('pointermove', e => {
+          if (startX === null) return;
+          dx = e.clientX - startX;
+          if ((index === 0 && dx > 0) || (index === slides.length - 1 && dx < 0)) dx *= 0.3;
+          track.style.transform = 'translateX(calc(' + (-index * 100) + '% + ' + dx + 'px))';
+        });
+        const end = () => {
+          if (startX === null) return;
+          track.classList.remove('is-dragging');
+          startX = null;
+          if (Math.abs(dx) > stage.clientWidth * 0.15) goTo(index + (dx < 0 ? 1 : -1)); else goTo(index);
+        };
+        addEventListener('pointerup', end);
+        addEventListener('pointercancel', end);
+        goTo(0);
       });
 
-      /* ── Campaign film: autoplays muted; button plays with sound / pauses ── */
-      const film = document.getElementById('xmFilm');
-      const filmBtn = document.getElementById('xmFilmBtn');
-      const filmLbl = filmBtn.querySelector('span');
-      filmBtn.addEventListener('click', () => {
-        const v = document.getElementById('xmFilm');
-        if (!v) return;
-        if (v.muted || v.paused) {
-          v.muted = false; v.currentTime = 0; v.play();
-          filmLbl.textContent = 'PAUSE';
-        } else {
-          v.pause();
-          filmLbl.textContent = 'PLAY THE CAMPAIGN FILM';
-        }
-      });
-      if (film) film.addEventListener('ended', () => { filmLbl.textContent = 'PLAY THE CAMPAIGN FILM'; });
 
       /* ── Mobile sticky CTA: show after the hero, hide while the hampers are on screen ── */
       const sticky = document.getElementById('xmSticky');
