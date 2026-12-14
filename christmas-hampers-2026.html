@@ -262,6 +262,14 @@
     .xh-price { display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .xh-price b { font-family: var(--f-body); font-weight: 700; font-size: .62rem; letter-spacing: .28em; text-transform: uppercase; color: rgba(251,247,239,.7); }
     .xh-price span { font-family: var(--f-display); font-size: 1.6rem; color: var(--x-ivory); }
+    /* Hero CTAs: two equal boxes (same width and height) */
+    .xh-btns { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 12px; max-width: 620px; margin: 0 auto; }
+    .xh-btns .x-btn { width: 100%; min-height: 56px; align-self: stretch; }
+    @media (max-width: 560px) {
+      .xh-btns { grid-template-columns: 1fr; }
+      /* both boxes share one fixed size, tall enough for the two-line label */
+      .xh-btns .x-btn { min-height: 74px; padding-top: 0; padding-bottom: 0; }
+    }
     .xh-scroll { position: absolute; z-index: 2; left: 50%; bottom: 18px; transform: translateX(-50%); width: 1px; height: 38px; background: linear-gradient(var(--x-gold-soft), transparent); animation: xmDrip 2.2s ease-in-out infinite; }
     @keyframes xmDrip { 0%,100% { opacity: .2; transform: translateX(-50%) scaleY(.5); transform-origin: top; } 50% { opacity: 1; transform: translateX(-50%) scaleY(1); } }
 
@@ -291,10 +299,10 @@
     .xs-head .x-lede { margin-top: 22px; }
     .xs-reel {
       display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 23vw);
-      gap: 18px; padding: 0 var(--px) 8px; overflow-x: auto; scroll-snap-type: x mandatory;
+      gap: 18px; padding: 0 var(--px) 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
       scrollbar-width: thin; scrollbar-color: var(--x-gold) transparent;
     }
-    .xs-reel .x-media { aspect-ratio: 3/4; scroll-snap-align: start; }
+    .xs-reel .x-media { aspect-ratio: 3/4; }
     .xs-reel .x-media:nth-child(even) { margin-top: 48px; }
     .xs-close { padding: 0 var(--px); max-width: 720px; margin: 64px auto 0; }
 
@@ -361,10 +369,10 @@
     #xm-closer .xs-head { margin-bottom: 52px; }
     .xd-track {
       display: grid; grid-auto-flow: column; grid-auto-columns: minmax(270px, 26vw);
-      gap: 22px; padding: 0 var(--px) 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+      gap: 22px; padding: 0 var(--px) 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
       scrollbar-width: thin; scrollbar-color: var(--x-gold) transparent;
     }
-    .xd-item { scroll-snap-align: start; margin: 0; }
+    .xd-item { margin: 0; }
     .xd-item .x-media { aspect-ratio: 4/5; }
     .xd-item figcaption { padding-top: 14px; }
     .xd-item figcaption b { display: block; font-family: var(--x-sans); font-weight: 500; font-size: .66rem; letter-spacing: .26em; text-transform: uppercase; color: var(--x-walnut); margin-bottom: 4px; }
@@ -490,6 +498,9 @@
     /* Footer tint for this page */
     body.xmas footer { background: var(--x-forest-deep); border-top: 1px solid rgba(216,192,143,.2); }
 
+    /* Anchor links land below the fixed navbar */
+    main > section { scroll-margin-top: var(--nav-h); }
+
     /* ── Responsive ── */
     @media (max-width: 1100px) {
       .xp-grid, .xgv-grid { gap: 48px; }
@@ -509,12 +520,29 @@
       .xm-sticky { display: flex; }
       .xm-wa { display: none; }
       body.xmas footer { padding-bottom: 110px; }
+      /* room for the Christmas lights above the story heading */
+      #xm-story { padding-top: 84px; }
+      /* room for the hanging baubles above the film heading */
+      #xm-film { padding-top: 104px; }
+      .xh-inner { padding-left: 20px; padding-right: 20px; }
+      .xp-name { font-size: clamp(1.8rem, 7vw, 2.4rem); }
     }
     @media (max-width: 560px) {
       .xh-inner { padding-bottom: 60px; }
       .xc-card-body { padding: 26px 22px 28px; }
       .xfn-prices { grid-template-columns: 1fr; }
       .x-btn-row .x-btn { width: 100%; }
+      /* long CTA labels: tighter tracking so they sit on one or two clean lines */
+      .x-btn { padding: 15px 18px; letter-spacing: .14em; line-height: 1.5; }
+      .xm-sticky .x-btn { letter-spacing: .12em; font-size: .7rem; }
+      .xf-play { padding: 12px 16px; letter-spacing: .14em; font-size: .7rem; white-space: nowrap; bottom: 16px; }
+      .xh-prices { gap: 14px 22px; }
+      .xh-price span { font-size: 1.4rem; }
+      .xp-meta { letter-spacing: .14em; line-height: 1.9; }
+      .xfn-note { letter-spacing: .16em; }
+      .xdl-card { padding: 32px 22px 28px; }
+      .xdl-deadline { padding: 30px 20px; }
+      .xq-item summary { padding: 20px 2px; }
     }
   </style>
 </head>
@@ -578,7 +606,7 @@
           <a class="xh-price" href="#holiday-postcard"><b>THE HOLIDAY POSTCARD</b><span>₹1,199</span></a>
           <a class="xh-price" href="#grand-winter-affair"><b>THE GRAND WINTER AFFAIR</b><span>₹1,999</span></a>
         </div>
-        <div class="x-btn-row r d4" style="justify-content:center">
+        <div class="x-btn-row xh-btns r d4">
           <a href="#xm-collection" class="x-btn x-btn-gold" data-track="hero_explore_collection">EXPLORE THE CHRISTMAS COLLECTION</a>
           <a href="#holiday-postcard" class="x-btn x-btn-line-light" data-track="hero_discover_hampers">DISCOVER OUR HAMPERS</a>
         </div>
