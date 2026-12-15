@@ -26,8 +26,8 @@ const CATALOG_TIMESTAMP = '2026-01-01T00:00:00+05:30';
 
 // [sku, name, price, collectionName, unitLabel, href, image]
 const PRODUCTS = [
-  ['XMAS26-POSTCARD', 'The Holiday Postcard', 1199, 'A Season of Wonder', '1 hamper', 'christmas-hampers-2026.html', 'christmas-2026/the-holiday-postcard-christmas-hamper.jpg'],
-  ['XMAS26-GRAND', 'The Grand Winter Affair', 1999, 'A Season of Wonder', '1 hamper', 'christmas-hampers-2026.html', 'christmas-2026/the-grand-winter-affair-christmas-hamper.jpg'],
+  ['XMAS26-POSTCARD', 'The Holiday Postcard', 1199, 'A Season of Wonder', '1 hamper', 'christmas-hampers-2026.html', 'christmas-2026/postcard-01-writing-christmas-card.jpg'],
+  ['XMAS26-GRAND', 'The Grand Winter Affair', 1999, 'A Season of Wonder', '1 hamper', 'christmas-hampers-2026.html', 'christmas-2026/gwa-01-opening-the-hamper.jpg'],
   ['CSB-150', 'Citrus Spice Bloom', 600, 'A Delhi Love Story', 'Box of 4', 'muffin-citrus-spice-bloom.html', 'All Product Images/Malabar Gold Éclair/1.png'],
   ['ML-150', 'Mace Latte', 600, 'A Delhi Love Story', 'Box of 4', 'muffin-mace-latte.html', 'All Product Images/Apricus Bento Cake/1.png'],
   ['MB-180', 'Matcha Butterscotch', 720, 'A Delhi Love Story', 'Box of 4', 'muffin-matcha-butterscotch.html', 'All Product Images/Saanjh/1.png'],

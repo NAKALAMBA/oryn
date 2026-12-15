@@ -432,8 +432,8 @@ const cartPageConfigs = {
 /* Master product list, used only to power "You May Also Like" suggestions
    in the cart drawer — every real, orderable product across every collection. */
 const PRODUCT_CATALOG = [
-  { sku: 'XMAS26-POSTCARD', name: 'The Holiday Postcard', price: 1199, details: 'A Season of Wonder · Christmas 2026', href: 'christmas-hampers-2026.html#holiday-postcard', image: 'christmas-2026/the-holiday-postcard-christmas-hamper.jpg' },
-  { sku: 'XMAS26-GRAND', name: 'The Grand Winter Affair', price: 1999, details: 'A Season of Wonder · Christmas 2026', href: 'christmas-hampers-2026.html#grand-winter-affair', image: 'christmas-2026/the-grand-winter-affair-christmas-hamper.jpg' },
+  { sku: 'XMAS26-POSTCARD', name: 'The Holiday Postcard', price: 1199, details: 'A Season of Wonder · Christmas 2026', href: 'christmas-hampers-2026.html#holiday-postcard', image: 'christmas-2026/postcard-01-writing-christmas-card.jpg' },
+  { sku: 'XMAS26-GRAND', name: 'The Grand Winter Affair', price: 1999, details: 'A Season of Wonder · Christmas 2026', href: 'christmas-hampers-2026.html#grand-winter-affair', image: 'christmas-2026/gwa-01-opening-the-hamper.jpg' },
   { sku: 'CSB-150', name: 'Citrus Spice Bloom', price: 600, details: 'A Delhi Love Story · Box of 4', href: 'muffin-citrus-spice-bloom.html', image: 'Citrus_spice_bloom_card.png' },
   { sku: 'ML-150', name: 'Mace Latte', price: 600, details: 'A Delhi Love Story · Box of 4', href: 'muffin-mace-latte.html', image: 'Mace_Latte_Card.png' },
   { sku: 'MB-180', name: 'Matcha Butterscotch', price: 720, details: 'A Delhi Love Story · Box of 4', href: 'muffin-matcha-butterscotch.html', image: 'Matcha_Butterscotch.png' },
@@ -674,7 +674,7 @@ function renderCartDrawer() {
       <span>Estimated Total</span>
       <strong>${formatCartPrice(subtotal)}</strong>
     </div>
-    <a href="order.html#cart" class="btn btn-b cart-drawer-checkout">View Cart &amp; Enquire</a>`;
+    <a href="checkout.html" class="btn btn-b cart-drawer-checkout">View Cart &amp; Enquire</a>`;
 }
 
 function ensureCartIndicators() {

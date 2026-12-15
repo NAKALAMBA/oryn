@@ -109,15 +109,20 @@
 
     body.xmas { --f-display: "Cormorant Garamond", Georgia, serif; }
     body.xmas { background: #fff; color: var(--x-ink); font-family: var(--x-sans); }
-    body.xmas #loader { background: var(--x-forest); }
+    /* Christmas loader: red screen, white Oryn logo (no blue square) */
+    body.xmas #loader { background: linear-gradient(160deg, var(--x-red) 0%, var(--x-red-deep) 100%); }
+    body.xmas .ldr-logo { width: 170px; height: auto; }
     body.xmas ::selection { background: var(--x-gold-soft); color: var(--x-forest-deep); }
 
     /* ── Nav on this page: forest instead of blue once scrolled ── */
     body.xmas #nav.on-light { background: #fff; box-shadow: 0 1px 0 rgba(31,61,46,.12); }
+    /* Christmas nav: red Oryn logo (used as-is, no recolour filter) and Christmas-red text */
+    body.xmas { --x-nav-red: #d82a2a; }
+    body.xmas .nav-logo, body.xmas #nav.on-light .nav-logo { filter: none; }
     body.xmas #nav.on-light .nav-link,
-    body.xmas #nav.on-light .nav-cta-btn { color: var(--x-forest); border-color: var(--x-forest); }
-    body.xmas #nav.on-light .nav-cta-btn:hover { background: var(--x-forest); color: var(--x-ivory); }
-    body.xmas #nav.on-light .hamburger span { background: var(--x-forest); }
+    body.xmas #nav.on-light .nav-cta-btn { color: var(--x-nav-red); border-color: var(--x-nav-red); }
+    body.xmas #nav.on-light .nav-cta-btn:hover { background: var(--x-nav-red); color: #fff; }
+    body.xmas #nav.on-light .hamburger span { background: var(--x-nav-red); }
 
     /* ── Shared building blocks ── */
     .x-wrap { max-width: var(--max); margin: 0 auto; }
@@ -223,17 +228,18 @@
     .xh-inner {
       position: relative; z-index: 2; width: 100%;
       padding: calc(var(--nav-h) + 28px) var(--px) 48px;
-      display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 7vw, 120px); align-items: center;
+      display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 5vw, 88px); align-items: center;
       max-width: 1280px; margin: 0 auto;
     }
-    .xh-left { justify-self: end; width: 100%; max-width: 560px; text-align: left; }
+    .xh-left { justify-self: end; width: 100%; max-width: 500px; text-align: left; }
     .xh-title {
       font-family: var(--x-title); font-weight: 400; color: var(--x-forest);
-      font-size: clamp(3rem, 6vw, 6rem); line-height: 1; letter-spacing: .02em; margin-bottom: 30px;
+      font-size: clamp(3rem, 6vw, 6rem); line-height: 1; letter-spacing: .02em; margin-bottom: 0;
     }
+    .xh-title img { display: block; width: 100%; max-width: 500px; height: auto; }
     .xh-film {
       /* 9:16 reel shown whole */
-      justify-self: start; width: 100%; max-width: 420px; aspect-ratio: 9/16; border-radius: 10px;
+      justify-self: start; width: 100%; max-width: 340px; aspect-ratio: 9/16; border-radius: 10px;
       box-shadow: 0 34px 70px -34px rgba(43,36,32,.45);
     }
     .xh-tag {
@@ -246,17 +252,19 @@
     @media (max-width: 1100px) {
       .xh-inner { grid-template-columns: 1fr; gap: 40px; padding-top: calc(var(--nav-h) + 36px); padding-bottom: 56px; }
       .xh-left { justify-self: center; max-width: 620px; text-align: center; }
+      .xh-title img { margin: 0 auto; max-width: 400px; }
       .xh-tag, .xh-body { margin-left: auto; margin-right: auto; }
       .xh-line { margin-left: auto; margin-right: auto; }
-      .xh-film { justify-self: center; max-width: 400px; }
+      .xh-film { justify-self: center; max-width: 340px; }
       .xh-scroll { display: none; }
     }
     @media (max-width: 560px) {
       .xh-inner { gap: 32px; padding-top: calc(var(--nav-h) + 28px); }
-      .xh-title { font-size: clamp(2.6rem, 12vw, 3.4rem); margin-bottom: 22px; }
+      .xh-title { font-size: clamp(2.6rem, 12vw, 3.4rem); margin-bottom: 0; }
+      .xh-title img { max-width: 300px; }
       .xh-line { margin: 22px auto; }
       .xh-body { font-size: .98rem; }
-      .xh-film { max-width: 100%; border-radius: 8px; }
+      .xh-film { max-width: 300px; border-radius: 8px; }
     }
     .xh-scroll { position: absolute; z-index: 2; left: 50%; bottom: 18px; transform: translateX(-50%); width: 1px; height: 38px; background: linear-gradient(var(--x-gold), transparent); animation: xmDrip 2.2s ease-in-out infinite; }
     @keyframes xmDrip { 0%,100% { opacity: .2; transform: translateX(-50%) scaleY(.5); transform-origin: top; } 50% { opacity: 1; transform: translateX(-50%) scaleY(1); } }
@@ -352,7 +360,8 @@
     .xp-arrow[disabled] { opacity: 0 !important; pointer-events: none; }
     .xp-arrow svg { width: 14px; height: 14px; }
     .xp-prev { left: 12px; } .xp-next { right: 12px; }
-    @media (hover: none) { .xp-arrow { display: none; } }
+    /* touch screens have no hover, so keep the arrows visible there */
+    @media (hover: none) { .xp-arrow { opacity: 1; } }
     .xp-dots { display: flex; justify-content: center; align-items: center; gap: 5px; margin-top: 18px; min-height: 10px; }
     .xp-dot { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 50%; background: rgba(43,36,32,.22); transition: background .25s, transform .25s; }
     .xp-dot.is-active { background: var(--x-burgundy); transform: scale(1.2); }
@@ -376,6 +385,8 @@
     /* Grand Winter Affair keeps the centred block: copy column + fixed-width gallery */
     #grand-winter-affair .xp-grid { grid-template-columns: minmax(0, 1fr) var(--gal-w); }
     #grand-winter-affair .xp-copy { justify-self: start; }
+    /* laptop: nudge the Affair gallery a little to the left */
+    @media (min-width: 1101px) { #grand-winter-affair .xp-visual { transform: translateX(-40px); } }
     #grand-winter-affair .xp-visual { order: 2; }
 
     /* ═══ 09 DELIVERY ═══ */
@@ -417,17 +428,6 @@
     .xm-wa:hover { background: var(--x-burgundy); transform: translateY(-2px); }
     .xm-wa svg { width: 20px; height: 20px; }
 
-    /* ── Mobile sticky CTA (brief A) ── */
-    .xm-sticky {
-      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 950;
-      padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); gap: 8px;
-      background: rgba(255,255,255,.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      border-top: 1px solid rgba(184,149,90,.4);
-      transform: translateY(110%); transition: transform .4s var(--ease);
-    }
-    .xm-sticky.show { transform: none; }
-    .xm-sticky .x-btn { flex: 1; padding: 15px 10px; font-size: .74rem; letter-spacing: .16em; }
-    .xm-sticky .xm-sticky-wa { flex: 0 0 52px; padding: 0; background: var(--x-forest); color: var(--x-ivory); }
 
     /* Footer tint for this page */
     body.xmas footer { background: var(--x-forest-deep); border-top: 1px solid rgba(216,192,143,.2); }
@@ -453,9 +453,7 @@
       .xdl-deadline { margin-top: 14px; }
       .xs-reel { grid-auto-columns: 68vw; }
       .xs-reel .x-media:nth-child(even) { margin-top: 28px; }
-      .xm-sticky { display: flex; }
       .xm-wa { display: none; }
-      body.xmas footer { padding-bottom: 110px; }
       .xp-name { font-size: clamp(1.8rem, 7vw, 2.4rem); }
     }
     @media (max-width: 560px) {
@@ -463,7 +461,6 @@
       .x-btn-row .x-btn { width: 100%; }
       /* long CTA labels: tighter tracking so they sit on one or two clean lines */
       .x-btn { padding: 15px 18px; letter-spacing: .14em; line-height: 1.5; }
-      .xm-sticky .x-btn { letter-spacing: .12em; font-size: .7rem; }
       .xp-meta { letter-spacing: .14em; line-height: 1.9; }
       .xdl-card { padding: 32px 22px 28px; }
       .xdl-deadline { padding: 30px 20px; }
@@ -481,7 +478,7 @@
   <div class="cursor-dot" id="cDot"></div>
   <div class="cursor-ring" id="cRing"></div>
   <div id="loader">
-    <img class="ldr-logo" src="Logo Design/Logo Design - V2.png" alt="Oryn">
+    <img class="ldr-logo" src="logo-oryn.png" alt="Oryn">
     <div class="ldr-bar"></div>
   </div>
 
@@ -498,7 +495,7 @@
 
   <nav id="nav">
     <a href="index.html" class="nav-logo-wrap">
-      <img class="nav-logo" src="logo-oryn.png" alt="Oryn">
+      <img class="nav-logo" src="christmas-2026/oryn-logo-christmas-red.png" alt="Oryn">
     </a>
     <div class="nav-center">
       <a href="index.html" class="nav-link">Home</a>
@@ -517,10 +514,7 @@
     <section id="xm-hero" aria-label="A Season of Wonder">
       <div class="xh-inner">
         <div class="xh-left">
-          <h1 class="xh-title r d1">A Season of<br>Wonder</h1>
-          <p class="xh-tag r d2">A little magic. A lot of warmth. A Christmas to remember.</p>
-          <span class="xh-line r d2" aria-hidden="true"></span>
-          <p class="xh-body r d3">This Christmas, celebrate the little things that make the season special. Thoughtfully curated festive hampers, delightful treats and keepsakes — made to bring a little more wonder to every celebration.</p>
+          <h1 class="xh-title r d1"><picture><source media="(min-width: 1101px)" srcset="christmas-2026/a-season-of-wonder-title-laptop.png" width="1028" height="890"><img src="christmas-2026/a-season-of-wonder-title.png?v=lockup2" alt="A Season of Wonder by Oryn" width="1028" height="810"></picture></h1>
         </div>
 
         <figure class="xh-film x-media r d2">
@@ -809,13 +803,6 @@
     WhatsApp
   </a>
 
-  <!-- Mobile sticky CTA (brief A) -->
-  <div class="xm-sticky" id="xmSticky">
-    <a href="#xm-collection" class="x-btn x-btn-burgundy" data-track="sticky_explore_hampers">EXPLORE CHRISTMAS HAMPERS</a>
-    <a href="contact.html" class="x-btn xm-sticky-wa" data-wa-link data-track="whatsapp_enquiry_sticky" target="_blank" rel="noopener" aria-label="WhatsApp enquiry">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:20px;height:20px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></svg>
-    </a>
-  </div>
 
   <!-- ═══════════ 12 · FOOTER ═══════════ -->
   <footer data-dark>
@@ -880,7 +867,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261215b"></script>
   <script>
     (() => {
       /* ── WhatsApp enquiry (brief C) ──
@@ -1006,18 +993,6 @@
       });
 
 
-      /* ── Mobile sticky CTA: show after the hero, hide while the hampers are on screen ── */
-      const sticky = document.getElementById('xmSticky');
-      const hero = document.getElementById('xm-hero');
-      const hamperZones = ['xm-collection', 'holiday-postcard', 'grand-winter-affair'].map(id => document.getElementById(id));
-      const updateSticky = () => {
-        const pastHero = hero.getBoundingClientRect().bottom < 0;
-        const mid = innerHeight * .5;
-        const onHampers = hamperZones.some(z => { const r = z.getBoundingClientRect(); return r.top < mid && r.bottom > mid; });
-        sticky.classList.toggle('show', pastHero && !onHampers);
-      };
-      addEventListener('scroll', updateSticky, { passive: true });
-      updateSticky();
     })();
   </script>
 </body>
